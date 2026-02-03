@@ -1,0 +1,339 @@
+:root {
+  --main-color: #2d465e; 
+  --blue-color: #0a4db8;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body {
+  font-family: "Nunito Sans", sans-serif !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--main-color);
+}
+
+.button{
+    background-color: var(--blue-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: 400;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: 10px;
+    width: fit-content;
+}
+
+nav{
+    display: flex;
+    color: black;
+    box-sizing: border-box;
+    padding: 14px;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #f8f9fa;
+    gap: 7rem;
+
+}
+nav ul{
+    display: flex;
+    gap: 1rem;
+    list-style: none;   
+}
+
+.nav-button{
+    display: flex;
+    gap: 1rem;
+
+}
+
+.nav a{
+  text-decoration: none;
+  color: black;
+}
+
+.nav-toggle{
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+@media (max-width: 992px){
+  nav{
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-toggle{
+    display: block;
+  }
+
+  nav ul,
+  .nav-button{
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  nav.open ul,
+  nav.open .nav-button{
+    display: flex;
+  }
+}
+
+.hero{
+    display: flex;
+    padding: 0 110px;
+    align-items: center;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+.hero-left{
+    flex: 1;
+    
+}
+
+.badge {
+  background-color: var(--main-color);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-size: 12px;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.hero-left h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero-left h1 span {
+  color: var(--blue-color);
+}
+
+.hero-left p {
+  
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.hero-left .button-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-left-content {
+  max-width: 605px; /* Controls content compression */
+  margin: 0 auto; /* Centers the content, or use margin-left: 0 to align left */
+}
+
+.hero-right {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.offer-badge {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  background-color: var(--blue-color);
+  color: white;
+  width: 50px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 100px;
+  justify-content: center;
+  text-align: center;
+  padding: 15px 10px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Add these new styles for floating products */
+.floating-product,
+.floating-product-2 {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 10px;
+  border-radius: 8px;
+  width: 35%;
+  z-index: 10;
+}
+
+.floating-product {
+  top: 20%;
+  left: -10px;
+}
+
+.floating-product-2 {
+  bottom: 20%;
+  right: -40px;
+}
+
+.floating-product img,
+.floating-product-2 img {
+  height: 50px;
+  width: 50px;
+  object-fit: cover;
+}
+
+.floating-product .product-info h4,
+.floating-product-2 .product-info h4 {
+  font-size: 14px;
+  color: var(--main-color);
+  margin: 0;
+  font-weight: 600;
+}
+
+.floating-product .product-info .price,
+.floating-product-2 .product-info .price {
+  color: var(--blue-color);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Update hero-right to position relative */
+.hero-right {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-right img {
+  max-width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.features{
+  display: flex;
+  background-color: #f5f8fc;
+  padding: 40px 35px;
+  margin-top: 3rem;
+}
+
+.feature-mini{
+  padding: 10px 50px;
+  text-align: center;
+}
+
+.feature-mini h3{
+  font-size: 23px;
+  color: var(--main-color);
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+
+.feature-mini p{
+  font-size: 1rem;
+  font-weight: 200;
+  color: #212529;
+}
+
+.feature-mini .icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.card{
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  padding: 10px 15px;
+  flex: 0 0 calc(25% - 1.5rem);
+  max-width: calc(25% - 1.5rem);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.product{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product h3{
+  font-size: 16px;
+  color: var(--main-color);
+  font-weight: 500;
+}
+
+.card-btn{
+  width: auto;
+}
+
+.star {
+  color: #ffc107;
+}
+
+.map{
+  width: 80%;
+  display: block;
+  margin: 0 auto;
+}
+
+.shop{
+  margin: 1rem 6rem;
+}
+
+.shop h2{
+  font-size: 35px;
+  color: var(--main-color);
+  font-weight: 500;
+  margin: 1rem;
+  text-align: center;
+
+}
+
+.shop p{
+  text-align: center;
+}
+.items{
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.category{
+  position: absolute;
+  background: var(--main-color);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.category span{
+  color: white;
+  font-size: 13px;
+}

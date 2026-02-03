@@ -1,0 +1,31 @@
+import { FaStar } from "react-icons/fa"
+import Button from "./Button"
+
+const Card = ({imgUrl,title,brand,price,category}) =>{
+    return(
+        <>
+            <div className="card">
+                <div className="category">
+                    <span>{category}</span>
+                </div>
+                <div className="image">
+                    <img src={imgUrl} alt="Image" height="250px" />
+                </div>
+                <div className="product">
+                    <h3>{title}</h3>
+                    <h3>{brand}</h3>
+                    <span>{price}</span>
+                    <div>
+                    <FaStar className='star'/>
+                    <FaStar className='star'/>
+                    <FaStar className='star'/>
+                    <FaStar className='star'/>
+                    </div>
+                    <Button className={"card-btn"} title={"Add to Cart"}/>
+                </div>
+            </div>
+        </>
+    )
+}
+
+export default Card
