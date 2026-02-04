@@ -337,3 +337,111 @@ nav ul{
   color: white;
   font-size: 13px;
 }
+
+/* ============================
+   Responsive tweaks
+============================ */
+
+@media (max-width: 1200px){
+  .hero{
+    padding: 0 60px;
+  }
+
+  .card{
+    flex: 0 0 calc(33.33% - 1.5rem);
+    max-width: calc(33.33% - 1.5rem);
+  }
+}
+
+@media (max-width: 992px){
+  .hero{
+    flex-direction: column;
+    padding: 0 32px;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .hero-left-content{
+    margin: 0 auto;
+  }
+
+  .hero-right{
+    width: 100%;
+  }
+
+  .floating-product,
+  .floating-product-2,
+  .offer-badge{
+    display: none;
+  }
+
+  .features{
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 28px 20px;
+  }
+
+  .feature-mini{
+    width: 100%;
+    padding: 0;
+  }
+
+  .shop{
+    margin: 1rem 2rem;
+  }
+
+  .card{
+    flex: 0 0 calc(50% - 1.5rem);
+    max-width: calc(50% - 1.5rem);
+  }
+}
+
+@media (max-width: 768px){
+  .hero{
+    padding: 0 20px;
+  }
+
+  .hero-left h1{
+    font-size: 2.4rem;
+  }
+
+  .hero-left p{
+    font-size: 1rem;
+  }
+
+  .features{
+    padding: 24px 16px;
+  }
+
+  .items{
+    gap: 1rem;
+  }
+
+  .card{
+    flex: 0 0 calc(50% - 1rem);
+    max-width: calc(50% - 1rem);
+  }
+}
+
+@media (max-width: 576px){
+  body{
+    font-size: 14px;
+  }
+
+  nav img{
+    max-width: 140px;
+  }
+
+  .shop{
+    margin: 1rem;
+  }
+
+  .card{
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .map{
+    width: 100%;
+  }
+}
