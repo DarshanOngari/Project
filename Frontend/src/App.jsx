@@ -11,6 +11,9 @@ import Contact from './pages/Contact';
 import Shop from './pages/Shop';
 import Cart from './pages/Cart'
 import Notfound from './pages/Notfound';
+import ProductDetails from './pages/ProductDetails';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
 
 function App(){
     return(
@@ -22,7 +25,10 @@ function App(){
                     <Route path='about' element={<About/>}/>
                     <Route path='contact' element={<Contact/>}/>
                     <Route path='shop' element={<Shop/>}/>
+                    <Route path='products/:id' element={<ProductDetails />}/>
                     <Route path='cart' element={<Cart/>}/>
+                    <Route path='login' element={<Login />} />
+                    <Route path='signup' element={<Signup />} />
                     <Route path='*' element={<Notfound/>}/>
 
                 </Route>

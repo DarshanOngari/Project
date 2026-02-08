@@ -338,6 +338,79 @@ nav ul{
   font-size: 13px;
 }
 
+.viewicon{
+  position: absolute;
+  right: 5%;
+  color: #0a4db8;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 100px;
+
+}
+
+.product-detail{
+  display: flex;
+  justify-content: center;
+  margin-top: 5rem;
+}
+.form{
+  display: flex;
+  flex-direction: column; 
+  margin: 3rem 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.myform{
+  padding: 1rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form .button{
+  width: 100%;
+}
+
+.myform input{
+  width: 100%;
+  box-sizing: border-box;
+      padding: .375rem .75rem;
+    font-size: 1rem;
+}
+
+.myform br{
+  display: none;
+}
+
+.form-error{
+  background: #fff2f2;
+  border: 1px solid #f2b8b8;
+  color: #9b1c1c;
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.field-error{
+  margin: 0;
+  color: #9b1c1c;
+  font-size: 0.85rem;
+}
+
+.input-error{
+  border: 1px solid #f2b8b8;
+  outline: none;
+}
+
+.button:disabled{
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
 /* ============================
    Responsive tweaks
 ============================ */

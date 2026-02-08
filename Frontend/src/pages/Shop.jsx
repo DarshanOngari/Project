@@ -29,7 +29,7 @@ const Shop = () => {
                 {
                   products.map((product)=>{
                     return(
-                      <Card imgUrl={product.images} title={product.title} brand={product.brand} price={product.price} category={product.category}/>
+                      <Card imgUrl={product.images} title={product.title} brand={product.brand} price={product.price} category={product.category} id={product.id}/>
                     )
                   })
                 }                
