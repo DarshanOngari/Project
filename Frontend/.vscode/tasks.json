@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Add responsive styles",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"Adding responsive styles via edit tool only"
+			],
+			"isBackground": false
+		}
+	]
+}

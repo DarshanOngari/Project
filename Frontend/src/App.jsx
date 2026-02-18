@@ -14,6 +14,7 @@ import Notfound from './pages/Notfound';
 import ProductDetails from './pages/ProductDetails';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import AddProduct from './pages/AddProduct';
 
 function App(){
     return(
@@ -29,6 +30,7 @@ function App(){
                     <Route path='cart' element={<Cart/>}/>
                     <Route path='login' element={<Login />} />
                     <Route path='signup' element={<Signup />} />
+                    <Route path ='addproduct' element = {<AddProduct />} />
                     <Route path='*' element={<Notfound/>}/>
 
                 </Route>

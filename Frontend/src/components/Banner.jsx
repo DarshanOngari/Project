@@ -1,7 +1,13 @@
 import React from 'react'
 import Button from './Button'
+import { useEffect } from 'react'
+import axios from 'axios'
 
 const Banner = () => {
+    useEffect(()=>{
+        axios.get('http://localhost:3000/api')
+        .then(res => console.log(res.data))
+    },[])
   return (
     <section className="hero">
         <div className="hero-left">
