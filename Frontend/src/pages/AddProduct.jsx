@@ -16,9 +16,11 @@ const AddProduct = () => {
       console.log("Sending Data",form)
       e.preventDefault();
       await axios.post('http://localhost:3000/api/add-product',form)
+      alert("Product Added SucessFully")
     }
     catch(error){
       console.log("Error")
+      alert("Failed to Add Product")
     }
   }
 

@@ -5,7 +5,7 @@ import axios from 'axios'
 
 const Banner = () => {
     useEffect(()=>{
-        axios.get('http://localhost:3000/api')
+        axios.get('http://localhost:3000')
         .then(res => console.log(res.data))
     },[])
   return (
