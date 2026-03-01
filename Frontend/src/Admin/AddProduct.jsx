@@ -2,16 +2,25 @@ import React from 'react'
 import { useState } from 'react'
 import axios from 'axios'
 import Button from '../components/Button'
+import { useEffect } from 'react'
+import Card from '../components/Card'
 
 const AddProduct = () => {
 
   const [image, setImage] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [products,setProducts] = useState([])
   const [form, setForm] = useState({
     name: '',
     des: '',
     price: ''
   })
+
+  const AllProducts = async () => {
+    const res = await axios.get('http://localhost:3000/api/add-product')
+    console.log(res.data)
+    setProducts(res.data)
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -47,6 +56,10 @@ const AddProduct = () => {
     }
   }
 
+  useEffect(() => {
+    AllProducts()
+  }, [])
+
 
   return (
     <>
@@ -63,6 +76,17 @@ const AddProduct = () => {
           <Button title={loading ? "Uploading.." : "Add Product"} className={"add-product-btn"} />
         </form>
       </div>
+      <div className="shop">
+        
+      </div>
+      {/* <div className="items"> */}
+         {
+        products.map((product) => {
+          return <Card key={product._id} imgUrl={product.image} title={product.name} brand={product.description} price={product.price}  />
+
+        })
+      }
+      {/* </div> */}
     </>
   )
 }

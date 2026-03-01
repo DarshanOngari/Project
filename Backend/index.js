@@ -8,7 +8,8 @@ require('dotenv').config()
 const port = process.env.PORT 
 const cors = require('cors');
 const imageUpload = require ('./routes/imageUpload')
-const addProduct = require ('./routes/addProduct')
+const addProduct = require ('./routes/addProduct');
+const addCategory = require("./routes/addCategory");
 
 app.use(cors());
 app.use(express.json())
@@ -25,6 +26,7 @@ app.get('/', (req, res) => {
 
 app.use('/api',imageUpload)
 app.use('/api',addProduct)
+app.use('/api',addCategory)
 
 
 app.listen(port, () => {

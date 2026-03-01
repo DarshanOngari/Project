@@ -1,0 +1,24 @@
+const express = require('express')
+const router = express.Router();
+const Category = require("../models/Category")
+
+router.post('/category', async (req,res)=>{
+    try{
+        console.log("Data From Frontend ===> ", req.body)
+        const {Category : categoryname} = req.body
+        const result = await Category.create({
+            Category:categoryname
+        })
+        console.log("Result",result)
+        res.status(201).send({
+            message: "Category is Added Successfull",
+            Category:result
+        })
+    }catch(error){
+        console.log("Error Adding Product")
+        res.status(500).send({ message: "Failed to add Product", error: error.message })
+    }
+    
+})
+
+module.exports = router;
