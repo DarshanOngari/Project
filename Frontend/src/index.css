@@ -486,12 +486,14 @@ nav ul{
 
 .add-product-form input[type="text"],
 .add-product-form input[type="number"],
-.add-product-form input[type="file"]{
+.add-product-form input[type="file"],
+.add-product-form select{
   padding: 10px;
   border: 1px solid #a9a1a1;
   border-radius: 4px;
   font-size: 1rem;
 }
+
 
 .add-product-btn{
   width: auto;

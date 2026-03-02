@@ -21,4 +21,14 @@ router.post('/category', async (req,res)=>{
     
 })
 
+router.get('/category',async (req,res)=>{
+    try{
+        const category = await Category.find()
+        res.json(category)
+    }catch(error){
+        console.log(error)
+        res.status(500).send({message:"Failed to Get Category",error: error.message})
+    }
+})
+
 module.exports = router;

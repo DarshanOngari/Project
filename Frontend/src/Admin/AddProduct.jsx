@@ -10,10 +10,13 @@ const AddProduct = () => {
   const [image, setImage] = useState(null)
   const [loading, setLoading] = useState(false)
   const [products,setProducts] = useState([])
+  const [category,setCategory] = useState([])
+  const [editId,setEditId] = useState(null)
   const [form, setForm] = useState({
     name: '',
     des: '',
-    price: ''
+    price: '',
+    category: ''
   })
 
   const AllProducts = async () => {
@@ -22,8 +25,25 @@ const AddProduct = () => {
     setProducts(res.data)
   }
 
+  const getCategory = async () =>{
+    const res = await axios.get('http://localhost:3000/api/category')
+    console.log(res.data)
+    setCategory(res.data)
+  }
+
+  const handleEdit = (p)=>{
+    setForm({
+    name: p.name,
+    des: p.description,
+    price: p.price,
+    category: p.category._id
+    })
+    setEditId(p._id)
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     try {
       setLoading(true)
       // 1-Upload Image
@@ -34,19 +54,32 @@ const AddProduct = () => {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       const imageUrl = uploadRes.data.url;
-
-      // 2) save product in DB with image URL
       console.log("Sending Data", form)
-      await axios.post('http://localhost:3000/api/add-product', {
+      // 2) save product in DB with image URL
+      if(editId){
+        await axios.put(`http://localhost:3000/api/edit-product/${editId}`, {
         name: form.name,
         des: form.des,
         price: form.price,
+        category: form.category,
         image: imageUrl,
-      })
-      alert("Product Added Successfully")
-      setForm({ name: '', des: '', price: '' })
+        })
+        alert("Product Updated Successfully")
+      }else{
+        await axios.post('http://localhost:3000/api/add-product', {
+        name: form.name,
+        des: form.des,
+        price: form.price,
+        category: form.category,
+        image: imageUrl,
+        })
+        alert("Product Added Successfully")
+      }
+      setForm({ name: '', des: '', price: '', category: '' })
       setImage(null)
+      setEditId(null)
       e.target.reset();
+      AllProducts()
     }
     catch (error) {
       console.log("Error")
@@ -58,6 +91,7 @@ const AddProduct = () => {
 
   useEffect(() => {
     AllProducts()
+    getCategory()
   }, [])
 
 
@@ -65,15 +99,24 @@ const AddProduct = () => {
     <>
       <div className='add-product'>
         <form onSubmit={handleSubmit} className='add-product-form'>
+          <label>Category:</label>
+          <select value={form.category} onChange={(e)=>setForm({...form, category: e.target.value})}>
+            <option value="">Select Category</option>
+            {
+              category.map((cat)=>{
+                return <option key={cat._id} value={cat._id}>{cat.Category}</option>
+              })
+            }
+          </select>
           <label>Product Image: </label>
-          <input type='file' onChange={(e) => setImage(e.target.files[0])} /> <br />
+          <input type='file' onChange={(e) => setImage(e.target.files[0])}  required/> <br />
           <label>Product Name: </label>
-          <input type='text' onChange={(e) => setForm({ ...form, name: e.target.value })} /> <br />
+          <input type='text' value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}  required/> <br />
           <label>Product Description: </label>
-          <input type='text' onChange={(e) => setForm({ ...form, des: e.target.value })} /> <br />
+          <input type='text' value={form.des} onChange={(e) => setForm({ ...form, des: e.target.value })} required/> <br />
           <label>Product Price: </label>
-          <input type='number' onChange={(e) => setForm({ ...form, price: e.target.value })} /> <br />
-          <Button title={loading ? "Uploading.." : "Add Product"} className={"add-product-btn"} />
+          <input type='number' value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} required/> <br />
+          <Button title={loading ? "Uploading.." : editId ? "Update Product" : "Add Product"} className={"add-product-btn"} />
         </form>
       </div>
       <div className="shop">
@@ -82,7 +125,9 @@ const AddProduct = () => {
       {/* <div className="items"> */}
          {
         products.map((product) => {
-          return <Card key={product._id} imgUrl={product.image} title={product.name} brand={product.description} price={product.price}  />
+          return <> <Card key={product._id} imgUrl={product.image} title={product.name} brand={product.description} price={product.price} category={product.category.Category}  />
+            <button onClick={()=>handleEdit(product)}>Edit</button>
+          </> 
 
         })
       }
