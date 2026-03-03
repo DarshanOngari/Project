@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import Button from '../components/Button'
 import { useNavigate } from "react-router";
+import axios from 'axios'
 
 const Login = () => {
 
@@ -8,19 +9,21 @@ const Login = () => {
   const[password,setPassword] = useState('')
   const navigate = useNavigate();
 
-  const handleLogin =(e) =>{
+  const handleLogin = async (e) =>{
     e.preventDefault();
-    const storedUser = JSON.parse(localStorage.getItem('user'))
-    
+    // const storedUser = JSON.parse(localStorage.getItem('user'))
+    const user = {email,password}
+    const res = await axios.post("http://localhost:3000/api/auth/login",user)
+    console.log(res.data)
 
-    if(storedUser && storedUser.email === email && storedUser.password === password){
-      alert("Login SucessFull")
-      localStorage.setItem('isLoggedIn','true')
-      navigate('/shop')
-    }
-    else{
-      alert("Invalid Email or Password")
-    }
+    // if(storedUser && storedUser.email === email && storedUser.password === password){
+    //   alert("Login SucessFull")
+    //   localStorage.setItem('isLoggedIn','true')
+    //   navigate('/shop')
+    // }
+    // else{
+    //   alert("Invalid Email or Password")
+    // }
 
   }
 

@@ -10,6 +10,7 @@ const cors = require('cors');
 const imageUpload = require ('./routes/imageUpload')
 const addProduct = require ('./routes/addProduct');
 const addCategory = require("./routes/addCategory");
+const auth = require('./routes/auth')
 
 app.use(cors());
 app.use(express.json())
@@ -27,26 +28,10 @@ app.get('/', (req, res) => {
 app.use('/api',imageUpload)
 app.use('/api',addProduct)
 app.use('/api',addCategory)
+app.use('/api/auth',auth)
 
 
 app.listen(port, () => {
     console.log(`Example listening on port ${port}`)
 })
 
-//Schema (first schema, schema-model,using model crud operations)
-// const UserSchema = new mongoose.Schema({
-//     name: {
-//         type: String,
-//         required: true,
-//     },
-//     email: {
-//         type: String,
-//         required: true,
-//         unique: true,
-//     },
-//     password: {
-//         type: String,
-//         required: true,
-//     }
-
-// })
