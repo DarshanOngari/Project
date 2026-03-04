@@ -22,6 +22,7 @@ mongoose.connect(process.env.MONGODB_URI)
     })
     
 app.get('/', (req, res) => {
+    res.type('json');
     res.send("Hello from backend, It's is Running!!")
 })
 

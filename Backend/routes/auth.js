@@ -23,17 +23,17 @@ router.post('/login', async (req,res)=>{
 
     try {
         const user = await User.findOne({email})
-        if(!user) return res.status(400).json({error: "User Not Found"})
+        if(!user) return res.status(400).json({message: "User Not Found"})
 
         const isMatch = await bcrypt.compare(password,user.password)
-        if(!isMatch) return res.status(400).json({error: "Invalid Credentials"})
+        if(!isMatch) return res.status(400).json({message: "Invalid Credentials"})
 
         const token = jwt.sign({id:user._id,role:user.role},Secret,
             {expiresIn:'1h'}
         )
         res.json({
             token,
-            user:{
+            userdata:{
                 name:user.name,
                 role:user.role,
                 userId:user._id

@@ -9,6 +9,8 @@ const Nav = () => {
 
   const handleLogout = () =>{
     localStorage.removeItem('isLoggedIn')
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
     navigate('/login')
   }
   return (
