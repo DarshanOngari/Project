@@ -1,40 +1,67 @@
 import { useEffect, useState } from 'react'
 import Card from '../components/Card'
+import axios from "axios";
 
 const Shop = () => {
 
-  const[products,setProducts] = useState([])
-  const[loading,setLoading] = useState(true)
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
 
-  useEffect(()=>{
-    fetch("https://dummyjson.com/products")
-      .then(response => response.json())
-      .then((data) => {
-        console.log(data)
-        setProducts(data.products)
-        setLoading(false)
-      })
-      .catch(error => console.log("Error: ",error))
-  },[])
+  useEffect(() => {
 
-  if(loading){
-    return <h1 style={{textAlign:"center",margin: "2rem 0"}}>Loading..</h1>
+    const getProducts = async () => {
+      try {
+        const mongoRes = await axios.get("http://localhost:3000/api/products")
+        const dummyRes = await axios.get("https://dummyjson.com/products")
+        setProducts([...mongoRes.data, ...dummyRes.data.products]);
+      } catch (error) {
+        console.log(error)
+      } finally {
+        setLoading(false);
+      }
+
+    }
+
+    // fetch("https://dummyjson.com/products")
+    //   .then(response => response.json())
+    //   .then((data) => {
+    //     console.log(data)
+    //     setProducts(data.products)
+    //     setLoading(false)
+    //   })
+    //   .catch(error => console.log("Error: ",error))
+
+    getProducts();
+
+  }, [])
+
+  if (loading) {
+    return <h1 style={{ textAlign: "center", margin: "2rem 0" }}>Loading..</h1>
   }
 
   return (
-            <div className="shop">
-              <h2>Best Sellers</h2>
-              <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-              <div className="items">
-                {
-                  products.map((product)=>{
-                    return(
-                      <Card imgUrl={product.images} title={product.title} brand={product.brand} price={product.price} category={product.category} id={product.id}/>
-                    )
-                  })
-                }                
-              </div>
-            </div>
+    <div className="shop">
+      <h2>Best Sellers</h2>
+      <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+      <div className="items">
+        {
+          products.map((product) => {
+            return (
+              <Card 
+              key={product._id || product.id }
+              imgUrl={product.images || product.image} 
+              title={product.title || product.name} 
+              brand={product.brand|| "My Store"} 
+              price={product.price} 
+              category={product.category?.Category || product.category || "General"}
+              id={product._id || product.id}
+              
+              />
+            )
+          })
+        }
+      </div>
+    </div>
   )
 }
 

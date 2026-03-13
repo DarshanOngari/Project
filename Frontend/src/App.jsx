@@ -28,7 +28,7 @@ function App(){
                     <Route path='about' element={<About/>}/>
                     <Route path='contact' element={<Contact/>}/>
                     <Route path='shop' element={
-                        <ProtectedRoutes role="user">
+                        <ProtectedRoutes role={["user", "admin"]} >
                             <Shop/>
                         </ProtectedRoutes>
                         }/>
@@ -36,8 +36,14 @@ function App(){
                     <Route path='cart' element={<Cart/>}/>
                     <Route path='login' element={<Login />} />
                     <Route path='signup' element={<Signup />} />
-                    <Route path ='/admin/addproduct' element = {<AddProduct />} />
-                    <Route path ='/admin/category' element = {<AddCategory />} />
+                    <Route path ='/admin/addproduct' element = {
+                        <ProtectedRoutes role="admin">
+                            <AddProduct/>
+                        </ProtectedRoutes>} />
+                    <Route path ='/admin/category' element = {
+                        <ProtectedRoutes role="admin">
+                            <AddCategory/>
+                        </ProtectedRoutes>} />
                     <Route path='*' element={<Notfound/>}/>
 
                 </Route>

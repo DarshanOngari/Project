@@ -7,6 +7,7 @@ const mongoose = require('mongoose');
 require('dotenv').config()
 const port = process.env.PORT 
 const cors = require('cors');
+const fs = require('fs')
 const imageUpload = require ('./routes/imageUpload')
 const addProduct = require ('./routes/addProduct');
 const addCategory = require("./routes/addCategory");
@@ -14,6 +15,13 @@ const auth = require('./routes/auth')
 
 app.use(cors());
 app.use(express.json())
+app.use((req,res,next)=>{
+    const logentry = `\n${new Date().toISOString()}: ${req.method}: ${req.path}`
+    fs.appendFile("logs.txt",logentry,(err)=>{
+       if(err) console.log("Login Failed",err)
+    })
+    next()
+})
 
 mongoose.connect(process.env.MONGODB_URI)
     .then(() => { console.log("MongoDB is Connected") })

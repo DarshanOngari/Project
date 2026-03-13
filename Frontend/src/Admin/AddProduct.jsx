@@ -20,7 +20,7 @@ const AddProduct = () => {
   })
 
   const AllProducts = async () => {
-    const res = await axios.get('http://localhost:3000/api/add-product')
+    const res = await axios.get('http://localhost:3000/api/products')
     console.log(res.data)
     setProducts(res.data)
   }
@@ -125,7 +125,14 @@ const AddProduct = () => {
       {/* <div className="items"> */}
          {
         products.map((product) => {
-          return <> <Card key={product._id} imgUrl={product.image} title={product.name} brand={product.description} price={product.price} category={product.category.Category}  />
+          return <> 
+          <Card 
+          key={product._id}
+          imgUrl={product.image} 
+          title={product.name} 
+          brand={product.description} 
+          price={product.price} 
+          category={product.category.Category}  />
             <button onClick={()=>handleEdit(product)}>Edit</button>
           </> 
 

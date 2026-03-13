@@ -4,7 +4,8 @@ const ProtectedRoutes = ({ children, role }) => {
   const token = localStorage.getItem("token");
   const user = JSON.parse(localStorage.getItem("user") || "null");
   const userrole = user?.role;
-  if (!token || userrole !== role) {
+  const allowedRoles = Array.isArray(role) ? role : [role];
+  if (!token || !allowedRoles.includes(userrole)) {
     return <Navigate to="/login" replace />;
   }
   return children;

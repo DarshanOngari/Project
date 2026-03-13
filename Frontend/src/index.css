@@ -44,6 +44,9 @@ nav{
     gap: 7rem;
 
 }
+nav a:hover{
+  color: var(--blue-color);
+}
 nav ul{
     display: flex;
     gap: 1rem;

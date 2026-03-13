@@ -5,6 +5,8 @@ import { Link, useNavigate } from 'react-router-dom'
 const Nav = () => {
   const [isOpen, setIsOpen] = useState(false)
   const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true'
+  const user = JSON.parse(localStorage.getItem("user") || "null")
+  const isAdmin = user?.role === "admin";
   const navigate = useNavigate();
 
   const handleLogout = () =>{
@@ -26,11 +28,17 @@ const Nav = () => {
         ☰
       </button>
       <ul>
-        <li><a href='/'>Home</a></li>
-        <li><a href='/shop'>Shop</a></li>
-        <li><a href='/about'>About</a></li>
-        <li><a href='/contact'>Contact</a></li>
-        <li><a href='/cart'>Cart</a></li>
+        <li><Link to='/'>Home</Link></li>
+        <li><Link to='/shop'>Shop</Link></li>
+        <li><Link to='/about'>About</Link></li>
+        <li><Link to='/contact'>Contact</Link></li>
+        <li><Link to='/cart'>Cart</Link></li>
+        {isAdmin && (
+          <>
+            <li><Link to="/admin/addproduct">Add Product</Link></li>
+            <li><Link to="/admin/category">Add Category</Link></li>
+          </>
+        )}
       </ul>
 
       {!isLoggedIn ? 

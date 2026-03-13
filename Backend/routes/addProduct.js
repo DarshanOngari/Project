@@ -29,7 +29,7 @@ router.post('/add-product', async (req, res) => {
     }
 })
 
-router.get('/add-product', async (req, res) => {
+router.get('/products', async (req, res) => {
     const product = await Product.find().populate("category")
     res.json(product)
 })
