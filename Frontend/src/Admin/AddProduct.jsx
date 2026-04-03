@@ -65,7 +65,7 @@ const AddProduct = () => {
         image: imageUrl,
         })
         alert("Product Updated Successfully")
-      }else{
+      }else{ 
         await axios.post('http://localhost:3000/api/add-product', {
         name: form.name,
         des: form.des,
