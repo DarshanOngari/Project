@@ -609,3 +609,138 @@ nav ul{
     width: 100%;
   }
 }
+
+.forms{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 2rem;
+  border: 1px solid black;
+}
+
+.forms h1{
+  font-size: 2rem;
+  color: var(--main-color);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.form-box{
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-box label{
+  font-weight: 500;
+  color: var(--main-color);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.form-box input{
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.form-box input:focus{
+  outline: none;
+  border-color: var(--blue-color);
+  box-shadow: 0 0 0 3px rgba(10, 77, 184, 0.1);
+}
+
+.error-input{
+  border-color: #f2b8b8 !important;
+  background-color: #fff2f2;
+}
+
+.error-input:focus{
+  border-color: #9b1c1c !important;
+  box-shadow: 0 0 0 3px rgba(155, 28, 28, 0.1) !important;
+}
+
+.error-text{
+  color: #9b1c1c;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.submit-btn{
+  background-color: var(--blue-color);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover{
+  background-color: #083a95;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(10, 77, 184, 0.3);
+}
+
+.submit-btn:active{
+  transform: translateY(0);
+}
+
+.success-message{
+  background-color: #d1fae5;
+  border: 2px solid #6ee7b7;
+  color: #065f46;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  width: 100%;
+  max-width: 400px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.Test1{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border:  1px solid black;
+}
+
+.Test1 h1{
+  font-size: 2rem;
+  margin-bottom: 2rem;
+    color: var(--main-color);
+}
+.form-box-1{
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+  max-width: 400px;
+}

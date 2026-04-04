@@ -41,6 +41,16 @@ const AddProduct = () => {
     setEditId(p._id)
   }
 
+  const handleDelete = async(id) =>{
+    try{
+      await axios.delete(`http://localhost:3000/api/delete-product/${id}`)
+      alert("Product Deleted")
+      AllProducts()
+    }catch(err){
+      alert("Failed to delete",err)
+    }
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -134,6 +144,7 @@ const AddProduct = () => {
           price={product.price} 
           category={product.category.Category}  />
             <button onClick={()=>handleEdit(product)}>Edit</button>
+            <button onClick={()=>handleDelete(product._id)}>Delete</button>
           </> 
 
         })

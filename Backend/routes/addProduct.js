@@ -55,4 +55,25 @@ router.put('/edit-product/:id', async (req, res) => {
     }
 })
 
+router.delete('/delete-product/:id', async (req,res)=>{
+    try{
+        const deleted = await Product.findByIdAndDelete(req.params.id);
+        
+        if(!deleted){
+            return res.status(404).json({message: "Product not found"})
+        }
+
+        res.status(200).json({
+            message: "Product Deleted Sucessfully",
+            product:deleted
+        })
+
+    }catch(err){
+        res.status(500).json({
+            message: "Failed to delete product",
+            error:err.message
+        })
+    }
+})
+
 module.exports = router

@@ -1,11 +1,7 @@
-import { BrowserRouter, Routes, Route} from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Form} from 'react-router-dom';
 import Mainlayout from './pages/Mainlayout'
 import Home from './pages/Home'
-import Navbar from "./components/Navbar"
 import './App.css'
-import Banner from "./components/Banner"
-import Features from "./components/Features"
-import Card from "./components/Card"
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Shop from './pages/Shop';
@@ -17,6 +13,8 @@ import Signup from './pages/Signup';
 import AddProduct from './Admin/AddProduct';
 import AddCategory from './Admin/AddCategory';
 import ProtectedRoutes from './ProtectedRoutes';
+import Test from './components/Test'
+import Test1 from './components/Test1'
 
 function App(){
     return(
@@ -36,6 +34,8 @@ function App(){
                     <Route path='cart' element={<Cart/>}/>
                     <Route path='login' element={<Login />} />
                     <Route path='signup' element={<Signup />} />
+                    <Route path='form' element={<Test />} />
+                    <Route path='form1' element={<Test1 />} />
                     <Route path ='/admin/addproduct' element = {
                         <ProtectedRoutes role="admin">
                             <AddProduct/>
