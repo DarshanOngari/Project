@@ -39,25 +39,6 @@ app.use('/api',addProduct)
 app.use('/api',addCategory)
 app.use('/api/auth',auth)
 
-app.get('/check-db', async (req, res) => {
-    try {
-        const db = mongoose.connection.db;
-
-        const collections = await db.listCollections().toArray();
-
-        let result = {};
-
-        for (let col of collections) {
-            const data = await db.collection(col.name).find().limit(5).toArray();
-            result[col.name] = data;
-        }
-
-        res.json(result);
-
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
 
 app.listen(port, () => {
     console.log(`Example listening on port ${port}`)

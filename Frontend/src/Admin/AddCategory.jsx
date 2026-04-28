@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import Button from '../components/Button'
-import axios from 'axios'
+import axios, { AxiosHeaders } from 'axios'
 
 const AddCategory = () => {
     
@@ -9,7 +9,10 @@ const AddCategory = () => {
     const handleSubmit = async (e) => {
         e.preventDefault()
         try{
-          const res = await axios.post("http://localhost:3000/api/category",{Category: category})
+
+          const token = localStorage.getItem('token')
+
+          const res = await axios.post("http://localhost:3000/api/category",{Category: category},{headers: {'Authorization': `Bearer ${token}`}})
           console.log(res.data.message)
           alert("Category Added Successfully")
         }catch(error){

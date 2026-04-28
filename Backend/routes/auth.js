@@ -4,7 +4,7 @@ const User = require('../models/User')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 
-const Secret = "It's Secret"
+const Secret = process.env.JWT_SECRET
 router.post('/signup', async (req,res)=>{
     const {name,email,password,role} = req.body
     

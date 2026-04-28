@@ -19,6 +19,9 @@ const AddProduct = () => {
     category: ''
   })
 
+  const token = localStorage.getItem('token')
+
+
   const AllProducts = async () => {
     const res = await axios.get('http://localhost:3000/api/products')
     console.log(res.data)
@@ -43,7 +46,7 @@ const AddProduct = () => {
 
   const handleDelete = async(id) =>{
     try{
-      await axios.delete(`http://localhost:3000/api/delete-product/${id}`)
+      await axios.delete(`http://localhost:3000/api/delete-product/${id}`,{headers:{'Authorization': `Bearer ${token}`}})
       alert("Product Deleted")
       AllProducts()
     }catch(err){
@@ -73,7 +76,7 @@ const AddProduct = () => {
         price: form.price,
         category: form.category,
         image: imageUrl,
-        })
+        },{headers:{'Authorization': `Bearer ${token}`}})
         alert("Product Updated Successfully")
       }else{ 
         await axios.post('http://localhost:3000/api/add-product', {
@@ -82,7 +85,8 @@ const AddProduct = () => {
         price: form.price,
         category: form.category,
         image: imageUrl,
-        })
+        },
+      {headers:{'Authorization':`Bearer ${token}`}})
         alert("Product Added Successfully")
       }
       setForm({ name: '', des: '', price: '', category: '' })

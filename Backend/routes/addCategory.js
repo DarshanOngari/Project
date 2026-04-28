@@ -1,8 +1,9 @@
 const express = require('express')
 const router = express.Router();
 const Category = require("../models/Category")
+const authMiddleware = require("../middleware/auth")
 
-router.post('/category', async (req,res)=>{
+router.post('/category', authMiddleware, async (req,res)=>{
     try{
         console.log("Data From Frontend ===> ", req.body)
         const {Category : categoryname} = req.body

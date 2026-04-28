@@ -1,8 +1,9 @@
 const express = require('express')
 const router = express.Router()
 const Product = require('../models/Product')
+const authMiddleware = require("../middleware/auth")
 
-router.post('/add-product', async (req, res) => {
+router.post('/add-product',authMiddleware, async (req, res) => {
 
     try {
         console.log("Data From Frontend ===> ", req.body)
@@ -34,7 +35,7 @@ router.get('/products', async (req, res) => {
     res.json(product)
 })
 
-router.put('/edit-product/:id', async (req, res) => {
+router.put('/edit-product/:id',authMiddleware, async (req, res) => {
     try {
         const { name, price, des, image, category } = req.body;
         const result = await Product.findByIdAndUpdate(req.params.id, {
@@ -55,7 +56,7 @@ router.put('/edit-product/:id', async (req, res) => {
     }
 })
 
-router.delete('/delete-product/:id', async (req,res)=>{
+router.delete('/delete-product/:id', authMiddleware,async (req,res)=>{
     try{
         const deleted = await Product.findByIdAndDelete(req.params.id);
         
