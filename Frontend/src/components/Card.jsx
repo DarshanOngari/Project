@@ -2,7 +2,7 @@ import { FaEye,FaStar } from "react-icons/fa"
 import Button from "./Button"
 import { Link } from "react-router-dom"
 
-const Card = ({imgUrl,title,brand,price,category,id}) =>{
+const Card = ({imgUrl,title,brand,price,category,id,handdleAddtoCart}) =>{
     return(
         <>
             <div className="card">
@@ -27,7 +27,7 @@ const Card = ({imgUrl,title,brand,price,category,id}) =>{
                     <FaStar className='star'/>
                     <FaStar className='star'/>
                     </div>
-                    <Button className={"card-btn"} title={"Add to Cart"}/>
+                    <Button className={"card-btn"} title={"Add to Cart"} onClick={handdleAddtoCart}/>
                 </div>
             </div>
         </>

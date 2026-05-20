@@ -35,8 +35,8 @@ const Nav = () => {
         <li><Link to='/cart'>Cart</Link></li>
         {isAdmin && (
           <>
-            <li><Link to="/admin/addproduct">Add Product</Link></li>
-            <li><Link to="/admin/category">Add Category</Link></li>
+            <li><Link to="/admin/addproduct">Manage Product</Link></li>
+            <li><Link to="/admin/category">Manage Category</Link></li>
           </>
         )}
       </ul>

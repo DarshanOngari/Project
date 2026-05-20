@@ -5,6 +5,25 @@ const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 
 const Secret = process.env.JWT_SECRET
+
+/**
+ * @swagger
+ * /api/auth/signup:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/UserSignup'
+ *     responses:
+ *       200:
+ *         description: User registered successfully
+ *       400:
+ *         description: Invalid input or user already exists
+ */
 router.post('/signup', async (req,res)=>{
     const {name,email,password,role} = req.body
     
@@ -18,6 +37,27 @@ router.post('/signup', async (req,res)=>{
     }
 })
 
+
+/**
+ * @swagger
+ * /api/auth/login:
+ *   post:
+ *     summary: Login user
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/UserLogin'
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *       400:
+ *         description: User not found or invalid credentials
+ *       500:
+ *         description: Server error
+ */
 router.post('/login', async (req,res)=>{
     const {email,password} = req.body
 

@@ -39,6 +39,29 @@ const Shop = () => {
     return <h1 style={{ textAlign: "center", margin: "2rem 0" }}>Loading..</h1>
   }
 
+  const handdleAddtoCart = async (product)=> {
+      const user = JSON.parse(localStorage.getItem("user"))
+      const userId = user.userId
+
+      try{
+        console.log(userId)
+        console.log(product)
+
+        await axios.post('http://localhost:3000/api/cart/add', {
+            userId,
+            productId: product._id,
+          }
+        )
+        alert("Product Added to Cart")
+      }
+      catch(error){
+
+        console.log(error)
+        alert("Failed to add Item")
+      
+      }
+  }
+
   return (
     <div className="shop">
       <h2>Best Sellers</h2>
@@ -47,7 +70,7 @@ const Shop = () => {
         {
           products.map((product) => {
             return (
-              <Card 
+              <Card
               key={product._id || product.id }
               imgUrl={product.images || product.image} 
               title={product.title || product.name} 
@@ -55,6 +78,7 @@ const Shop = () => {
               price={product.price} 
               category={product.category?.Category || product.category || "General"}
               id={product._id || product.id}
+              handdleAddtoCart={() => {handdleAddtoCart(product)}}
               
               />
             )

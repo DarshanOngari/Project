@@ -14,6 +14,32 @@ const imagekit = new ImageKit({
 const storage = multer.memoryStorage()
 const upload = multer({storage: storage})
 
+/**
+ * @swagger
+ * /api/upload-image:
+ *   post:
+ *     summary: Upload an image
+ *     tags: [Images]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - image
+ *             properties:
+ *               image:
+ *                 type: string
+ *                 format: binary
+ *     responses:
+ *       200:
+ *         description: Image uploaded successfully
+ *       400:
+ *         description: No file uploaded
+ *       500:
+ *         description: Failed to upload image
+ */
 router.post('/upload-image', upload.single("image"), async (req,res)=>{
     try{
         if(!req.file){

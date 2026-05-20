@@ -12,9 +12,15 @@ const imageUpload = require ('./routes/imageUpload')
 const addProduct = require ('./routes/addProduct');
 const addCategory = require("./routes/addCategory");
 const auth = require('./routes/auth')
+const cart = require('./routes/cart')
+const swaggerUI = require('swagger-ui-express')
+const swaggerSpec = require("./config/swagger");
+
 
 app.use(cors());
 app.use(express.json())
+app.use("/api-docs",swaggerUI.serve, swaggerUI.setup(swaggerSpec))
+
 app.use((req,res,next)=>{
     const logentry = `\n${new Date().toISOString()}: ${req.method}: ${req.path}`
     fs.appendFile("logs.txt",logentry,(err)=>{
@@ -38,6 +44,7 @@ app.use('/api',imageUpload)
 app.use('/api',addProduct)
 app.use('/api',addCategory)
 app.use('/api/auth',auth)
+app.use('/api/cart',cart)
 
 
 app.listen(port, () => {
