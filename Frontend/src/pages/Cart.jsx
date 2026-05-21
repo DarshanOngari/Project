@@ -53,9 +53,9 @@ const Cart = () => {
 
   const deleteItem = async (productId) => {
     try{
-         await axios.delete(`http://localhost:3000/api/cart/${userId}/${productId}`)
-         alert("Item Deleted Sucessfully")
-         fetchcart()
+          await axios.delete(`http://localhost:3000/api/cart/${userId}/${productId}`)
+          alert("Item Deleted Successfully")
+          await fetchcart()
     }catch(error){
       alert("Error in Deleting Item")
       console.log("Error: ",error)

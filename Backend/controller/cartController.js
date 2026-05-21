@@ -56,6 +56,12 @@ const deleteCart = async (req, res) => {
         const cart = await Cart.findOne({ userId })
 
         if(!cart) return res.status(404).json({message: "Cart Not Found"})
+
+        const itemExists = cart.items.some((item)=>{
+            return item.productId.toString() === productId
+        })
+
+        if(!itemExists) return res.status(404).json({message: "Product Not Found in Cart"})
         
         cart.items = cart.items.filter((item)=>{
             return item.productId.toString() !== productId

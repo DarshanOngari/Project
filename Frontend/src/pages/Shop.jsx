@@ -12,8 +12,7 @@ const Shop = () => {
     const getProducts = async () => {
       try {
         const mongoRes = await axios.get("http://localhost:3000/api/products")
-        const dummyRes = await axios.get("https://dummyjson.com/products")
-        setProducts([...mongoRes.data, ...dummyRes.data.products]);
+        setProducts(mongoRes.data);
       } catch (error) {
         console.log(error)
       } finally {
@@ -21,15 +20,6 @@ const Shop = () => {
       }
 
     }
-
-    // fetch("https://dummyjson.com/products")
-    //   .then(response => response.json())
-    //   .then((data) => {
-    //     console.log(data)
-    //     setProducts(data.products)
-    //     setLoading(false)
-    //   })
-    //   .catch(error => console.log("Error: ",error))
 
     getProducts();
 
@@ -73,13 +63,13 @@ const Shop = () => {
           products.map((product) => {
             return (
               <Card
-              key={product._id || product.id }
-              imgUrl={product.images || product.image} 
-              title={product.title || product.name} 
+              key={product._id}
+              imgUrl={product.image} 
+              title={product.name} 
               brand={product.brand|| "My Store"} 
               price={product.price} 
-              category={product.category?.Category || product.category || "General"}
-              id={product._id || product.id}
+              category={product.category?.Category || "General"}
+              id={product._id}
               handdleAddtoCart={() => {handdleAddtoCart(product)}}
               
               />
