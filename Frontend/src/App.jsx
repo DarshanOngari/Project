@@ -31,7 +31,9 @@ function App(){
                         </ProtectedRoutes>
                         }/>
                     <Route path='products/:id' element={<ProductDetails />}/>
-                    <Route path='cart' element={<Cart/>}/>
+                    <Route path='cart' element={<ProtectedRoutes role={["user", "admin"]} >
+                            <Cart/>
+                        </ProtectedRoutes>}/>
                     <Route path='login' element={<Login />} />
                     <Route path='signup' element={<Signup />} />
                     <Route path='form' element={<Test />} />

@@ -2,8 +2,11 @@ import React from 'react'
 import Button from './Button'
 import { useEffect } from 'react'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 
 const Banner = () => {
+    const navigate = useNavigate()
+    
     useEffect(()=>{
         axios.get('http://localhost:3000')
         .then(res => console.log(res.data))
@@ -16,8 +19,8 @@ const Banner = () => {
             <h1>Discover Stylish <span>Fashion</span> For Every Season</h1>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo. Vestibulum ante ipsum primis in faucibus.</p>
             <div className="button-group">
-                <Button title={"Shop Now"}/>
-                <Button title={"View Collection"}/>
+                <Button title={"Shop Now"} onClick={() => navigate('/shop')}/>
+                <Button title={"View Collection"} onClick={() => navigate('/shop')}/>
             </div>
             </div>
         </div>
