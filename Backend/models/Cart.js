@@ -7,7 +7,7 @@ const CartSchema = new mongoose.Schema({
     },
     items: [
         {
-            productId : {type: mongoose.Schema.Types.ObjectId, ref: "products"},
+            productId : {type: mongoose.Schema.Types.ObjectId, ref: "product"},
             quantity : {type: Number, default: 1}
         }
     ]

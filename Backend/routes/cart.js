@@ -1,24 +1,11 @@
 const express = require('express')
 const router = express.Router()
-const Cart = require('../models/Cart')
+const { addToCart, getCart, deleteCart } = require('../controller/cartController')
 
-router.post('/add', async (req,res) => {
-    const {userId,productId} = req.body;
+router.post('/add', addToCart)
 
-    if(!userId || !productId) return res.status(400).json({message: "UserId or ProductId Not found"})
+router.get('/:id', getCart)
 
-    let cart = await Cart.findOne({ userId });
-    
-    if(!cart){
-        cart = new Cart({ userId, items:[]})
-    }
-
-    cart.items.push({ productId, quantity: 1 })
-
-    await cart.save();
-    
-    return res.status(200).json({message: "Product added to Cart"})
-
-})
+router.delete('/:userId/:productId',deleteCart)
 
 module.exports = router

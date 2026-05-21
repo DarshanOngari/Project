@@ -26,19 +26,24 @@
 .cart-table-head,
 .cart-item-card {
 	display: grid;
-	grid-template-columns: minmax(0, 1.65fr) 0.55fr 0.5fr 0.45fr;
+	grid-template-columns: minmax(320px, 1fr) 140px 140px 120px;
+	column-gap: 1.5rem;
 }
 
 .cart-table-head {
 	color: #37516b;
 	font-size: 0.98rem;
 	font-weight: 400;
-	padding: 0 0.2rem 0.75rem;
+	padding: 0 0.65rem 0.75rem;
+	align-items: center;
+}
+
+.cart-table-head div:not(:first-child) {
+	text-align: center;
 }
 
 .cart-item-card {
 	align-items: center;
-	gap: 0;
 	background: #ffffff;
 	border-radius: 0.25rem;
 	padding: 1rem 0.65rem;

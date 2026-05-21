@@ -62,6 +62,8 @@ const Shop = () => {
       }
   }
 
+  console.log(products)
+
   return (
     <div className="shop">
       <h2>Best Sellers</h2>
